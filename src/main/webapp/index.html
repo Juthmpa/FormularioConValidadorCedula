@@ -1,0 +1,90 @@
+<!--Le dice al navegador que el documento es de tipo HTML5-->
+<!DOCTYPE html>
+<!--Inicia el documento HTML y define que el idioma principal del contenido es el español-->
+<html lang="es">
+<head>
+    <!--Estándar que permite mostrar correctamente casi todos los caracteres, incluyendo acentos, la ñ y otros símbolos-->
+    <meta charset="UTF-8">
+    <!-- Título de la pestaña-->
+    <title>Registro de Estudiante</title>
+</head>
+<body>
+<!-- Título del formulario -->
+<h2 style = 'color:orange; text-align:center; font-family:Arial;'>Formulario de Registro</h2>
+<!-- Inicio del formulario con la URL de destino métodos HTTP para enviar los datos -->
+<form action="servletValidadorCedula" method="post">
+    <!--contenedor con la etiqueta y el campo para completar el nombre-->
+    <div>
+        <label>Nombre:</label>
+        <input type="text" name="nombre" required><br><br>
+    </div>
+    <!--contenedor con la etiqueta y el campo para completar el apellido-->
+    <div>
+        <label>Apellido:</label>
+        <input type="text" name="apellido" required><br><br>
+    </div>
+    <!--contenedor con la etiqueta y el campo para completar el número de cédula con la extensión de 10 dígitos-->
+    <div>
+        <label>Número de cédula:</label>
+        <input type="text" name="cedula" maxlength="10" minlength="10"
+               pattern="[0-9]{10}" required
+               placeholder="Ingrese 10 dígitos numéricos"><br><br>
+    </div>
+    <!--contenedor invisible para mostrar mensajes de error directamente debajo del campo de la cédula,
+    sin interrumpir el resto del formulario.-->
+    <span id="mensajeError" class="error"></span>
+
+    <!--contenedor con la etiqueta y la creación de  un combobox para seleccionar la carrera-->
+    <div>
+        <label>Carrera:</label>
+        <select name="carrera" required>
+            <option value="Desarrollo de software">Desarrollo de software</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Multimedia">Multimedia</option>
+            <option value="Veterinaria">Veterinaria</option>
+        </select><br><br>
+    </div>
+    <!--contenedor con la etiqueta y el campo para completar o seleccionar la fecha de nacimiento-->
+    <div>
+        <label>Fecha de nacimiento:</label>
+        <input type="date" name="fechaNacimiento" required><br><br>
+    </div>
+    <!--contenedor con la generación del botón enviar-->
+    <div>
+        <input type="submit" value="Enviar">
+    </div>
+
+</form>
+
+<script>
+    const cedulaInput = document.getElementById('cedula');
+    const mensajeError = document.getElementById('mensajeError');
+
+    // Bloquear letras y permitir solo números (teclado)
+    cedulaInput.addEventListener('keypress', function (e) {
+        const charCode = e.charCode || e.keyCode;
+        // Solo permite códigos de 48 a 57 (números del 0 al 9)
+        if (charCode < 48 || charCode > 57) {
+            e.preventDefault(); // Bloquea la entrada
+            mensajeError.textContent = "Solo se permiten números (0–9).";
+        } else {
+            mensajeError.textContent = "";
+        }
+    });
+
+    // Validar longitud exacta de 10 dígitos
+    cedulaInput.addEventListener('input', function () {
+        if (cedulaInput.value.length > 10) {
+            cedulaInput.value = cedulaInput.value.slice(0, 10);
+        }
+
+        if (cedulaInput.value.length !== 10) {
+            mensajeError.textContent = "La cédula debe tener exactamente 10 dígitos.";
+        } else {
+            mensajeError.textContent = "";
+        }
+    });
+</script>
+
+</body>
+</html>

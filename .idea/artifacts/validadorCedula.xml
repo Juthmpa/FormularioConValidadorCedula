@@ -1,0 +1,13 @@
+<component name="ArtifactManager">
+  <artifact type="exploded-war" name="validadorCedula">
+    <output-path>$PROJECT_DIR$/out/artifacts/validadorCedula</output-path>
+    <root id="root">
+      <element id="directory" name="WEB-INF">
+        <element id="directory" name="classes">
+          <element id="module-output" name="validadorCedula" />
+        </element>
+      </element>
+      <element id="javaee-facet-resources" facet="validadorCedula/web/Web" />
+    </root>
+  </artifact>
+</component>

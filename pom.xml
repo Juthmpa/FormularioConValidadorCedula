@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><!--Especifica la versión de XML (1.0) y la codificación de caracteres (UTF-8)-->
+
+<!--Contenedor principal de todos el archivo POM. Define los esquemas de XML que utiliza Maven-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!--Versión del modelo-->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--Define el dominio al que pertenece el proyecto-->
+    <groupId>com.judith.aplicacionweb.validadorCedula</groupId>
+    <!--Define el nombre del módulo que se va a construir-->
+    <artifactId>validadorCedula</artifactId>
+    <!--Versión actual del código -->
+    <version>1.0-SNAPSHOT</version>
+    <!--nombre del proyecto-->
+    <name>validadorCedula</name>
+
+    <!--Define variables que se pueden reutilizar en otras partes del POM-->
+    <properties>
+        <!--Establece la codificación de los archivos fuente a UTF-8-->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!--Versión de la plataforma java de destino para el código compilado-->
+        <maven.compiler.target>25</maven.compiler.target>
+        <!--Versión de la sintaxis Java que se está utilizando en el código fuente-->
+        <maven.compiler.source>25</maven.compiler.source>
+        <!--Versión de JUnit, que se usa en la sección de dependencias-->
+        <junit.version>5.13.2</junit.version>
+    </properties>
+    <!-- Snippet con detalle con información del paquete y dependecias necesarias para este tipo de proyectos -->
+    <!--Formato del archivo de salida .war significa Web Application Archive - archivo WAR, lo que indica que es una aplicación web-->
+    <packaging>war</packaging>
+    <!--Lista todas las bibliotecas externas que el proyecto necesita para compilar y ejecutarse-->
+        <dependencies>
+            <!--Incluye todas las librerías necesarias para el desarrollo de aplicaciones empresariales y web con Jakarta EE, como Servlets y JSP.-->
+            <dependency>
+                <groupId>jakarta.platform</groupId>
+                <artifactId>jakarta.jakartaee-api</artifactId>
+                <version>11.0.0-M1</version>
+                <!--esta librería será provista por el contenedor web como Apache Tomcat en tiempo de ejecución, por lo que no necesita ser incluida en el archivo WAR final-->
+                <scope>provided</scope>
+            </dependency>
+
+            <!--Librerías para escribir y ejecutar pruebas unitarias con JUnit 5-->
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter-api</artifactId>
+                <version>${junit.version}</version>
+                <!--Librerías solo son necesarias para el código de prueba y no se empaquetarán con el código de producción-->
+                <scope>test</scope>
+            </dependency>
+            <!--Librerías para escribir y ejecutar pruebas unitarias con JUnit 5-->
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter-engine</artifactId>
+                <version>${junit.version}</version>
+                <!--Librerías solo son necesarias para el código de prueba y no se empaquetarán con el código de producción-->
+                <scope>test</scope>
+            </dependency>
+        </dependencies>
+
+    <!--Configuración de los plugins y otros parámetros de compilación-->
+        <build>
+            <plugins>
+                <!--Controla el proceso de compilación del código fuente Java-->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.13.0</version>
+                </plugin>
+
+                <!--Se encarga de ensamblar todos los archivos del proyecto: código compilado, HTML, CSS, librerías; en el formato final .war-->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-war-plugin</artifactId>
+                    <version>3.4.0</version>
+                </plugin>
+            </plugins>
+        </build>
+</project>
