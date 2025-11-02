@@ -55,35 +55,51 @@
     </div>
 
 </form>
-
+<!-- Inicio del bloque de script JavaScript-->
 <script>
+    <!-- Obtiene el input con el id 'cedula' del formulario-->
     const cedulaInput = document.getElementById('cedula');
+    <!-- Obtiene la referencia de la cedula donde se mostrarán los mensajes de error-->
     const mensajeError = document.getElementById('mensajeError');
 
     // Bloquear letras y permitir solo números (teclado)
+    <!-- Agrega un escuchador de eventos para la tecla presionada en el campo de cédula-->
     cedulaInput.addEventListener('keypress', function (e) {
+        <!-- Obtiene el código de carácter de la tecla presionada-->
         const charCode = e.charCode || e.keyCode;
         // Solo permite códigos de 48 a 57 (números del 0 al 9)
+        <!-- Comprueba si el código de carácter no está en el rango de los números-->
         if (charCode < 48 || charCode > 57) {
-            e.preventDefault(); // Bloquea la entrada
+            <!-- Si no es un número, bloquea -->
+            e.preventDefault();
+            <!-- Muestra un mensaje de error indicando que solo se permiten números-->
             mensajeError.textContent = "Solo se permiten números (0–9).";
+        <!-- Si el carácter es un número-->
         } else {
+            <!-- Borra cualquier mensaje de error anterior-->
             mensajeError.textContent = "";
         }
     });
 
     // Validar longitud exacta de 10 dígitos
+    <!-- Agrega un escuchador de eventos para cualquier cambio en el valor del campo-->
     cedulaInput.addEventListener('input', function () {
+        <!-- Verifica si la longitud actual del valor excede los 10 dígitos-->
         if (cedulaInput.value.length > 10) {
+            <!-- Si excede, corta el valor para mantener solo los primeros 10 dígitos-->
             cedulaInput.value = cedulaInput.value.slice(0, 10);
         }
-
+        <!-- Verifica si la longitud es 10-->
         if (cedulaInput.value.length !== 10) {
+            <!-- Muestra un mensaje de error indicando la longitud requerida-->
             mensajeError.textContent = "La cédula debe tener exactamente 10 dígitos.";
+        <!-- Si la longitud es 10-->
         } else {
+            <!-- Borra cualquier mensaje de error-->
             mensajeError.textContent = "";
         }
     });
+// Cierre del bloque de script
 </script>
 
 </body>
